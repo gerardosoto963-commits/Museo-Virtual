@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Un recorrido histórico por la evolución de la educación y la pedagogía</title>
+  <meta name="description" content="Museo virtual interactivo sobre la historia de la educación y la pedagogía: figuras, línea de tiempo, tres salas y un quiz.">
+  <meta name="theme-color" content="#101113">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#figuras">Saltar al contenido</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- NAVEGACIÓN -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark" aria-hidden="true">M·V</span>
+      <span>Archivo Pedagógico</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir el menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Secciones del museo">
+      <a href="#figuras">Figuras</a>
+      <a href="#linea">Cronología</a>
+      <a href="#etapas">Etapas</a>
+      <a href="#precursores">Precursores</a>
+      <a href="#salas">Salas</a>
+      <a href="#vigente">Vigencia</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#referencias">Referencias</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio" aria-labelledby="h-hero">
+  <img class="hero-img" src="escuelavieja.jpg" alt="Aula histórica con pupitres de madera, pizarra, reloj de pared y mapas en las paredes" fetchpriority="high" decoding="async">
+  <div class="wrap hero-in">
+    <div class="hero-kicker">
+      <span class="eyebrow">Exposición permanente · Catálogo 01</span>
+      <span class="hero-loc">Loja · Ecuador</span>
+    </div>
+    <h1 id="h-hero">Un recorrido histórico por la evolución de la educación y la pedagogía</h1>
+    <p class="lede">De la transmisión oral en la comunidad primitiva al aula contemporánea: pensadores, hitos y tres salas curadas para entender cómo aprendemos.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#figuras">Iniciar recorrido</a>
+      <a class="btn" href="#salas">Ir a las salas</a>
+    </div>
+    <p class="hero-meta">Fundamentos de la educación y teorías pedagógicas · Maestría en Investigación en Educación · Gerardo</p>
+  </div>
+</section>
+
+<!-- FIGURAS -->
+<section class="band" id="figuras" aria-labelledby="h-fig">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Galería · 01</p>
+      <h2 id="h-fig">Figuras que cambiaron la educación</h2>
+      <p class="sub">Elige un retrato del índice o desliza las fichas. Toca o pasa el cursor sobre cada pieza para alternar su tono original.</p>
+    </div>
+
+    <div class="fig-index reveal" id="figIndex" role="tablist" aria-label="Índice rápido de pensadores"></div>
+
+    <div class="car reveal" aria-roledescription="carrusel" aria-label="Figuras importantes de la pedagogía">
+      <div class="car-track" id="carTrack" tabindex="0"></div>
+      <div class="car-bar">
+        <div class="car-dots" id="carDots"></div>
+        <div class="ctrls">
+          <button class="btn btn-sm" id="cPlay" type="button">Pausar</button>
+          <button class="btn btn-sm" id="cPrev" type="button" aria-label="Figura anterior">←</button>
+          <button class="btn btn-sm" id="cNext" type="button" aria-label="Figura siguiente">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LÍNEA DE TIEMPO -->
+<section class="band" id="linea" aria-labelledby="h-linea">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Cronología · 02</p>
+      <h2 id="h-linea">Línea de tiempo interactiva</h2>
+      <p class="sub">Desplaza la cinta y selecciona cada estación. Los nodos destacados enlazan directamente con las salas del museo.</p>
+    </div>
+    <div class="tl-ctrls reveal">
+      <button class="btn btn-sm" id="prev" type="button" aria-label="Momento anterior">← Anterior</button>
+      <span class="tl-count" id="tlCount" aria-live="polite">01 / 10</span>
+      <button class="btn btn-sm" id="next" type="button" aria-label="Momento siguiente">Siguiente →</button>
+    </div>
+    <div class="track reveal" id="track" role="group" aria-label="Momentos históricos de la educación"></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ETAPAS -->
+<section class="band" id="etapas" aria-labelledby="h-et">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Contexto · 03</p>
+      <h2 id="h-et">Aportes de cada etapa</h2>
+      <p class="sub">Los antecedentes de la pedagogía como ciencia se leen junto a las formaciones económicas: desde la educación espontánea de la comunidad primitiva hasta la escuela que prepara al niño para la vida.</p>
+    </div>
+    <div class="root-node reveal">Antecedentes históricos de la pedagogía como ciencia en la educación</div>
+    <div class="stem" aria-hidden="true"></div>
+    <div class="stages">
+      <article class="stage reveal">
+        <span class="tag">Etapa 01 · Comunidad primitiva</span>
+        <h3>Surge la educación</h3>
+        <p class="sub2">Transmisión espontánea y natural</p>
+        <p class="t">Los saberes simples se transfieren a las nuevas generaciones para su perpetuación, hasta establecer hábitos y costumbres. La transmisión ocurre entre los integrantes de una misma comunidad, de padres a hijos.</p>
+      </article>
+      <article class="stage reveal">
+        <span class="tag">Etapa 02 · Antiguo Oriente y Grecia</span>
+        <h3>Una enseñanza semejante entre naciones</h3>
+        <p class="sub2">India, China, Persia, Egipto y Grecia antigua</p>
+        <ul>
+          <li>La enseñanza se basa en la religión y en las tradiciones de los pueblos.</li>
+          <li><b>Egipto:</b> escritura, ciencias, matemáticas y arquitectura.</li>
+          <li><b>China:</b> filosofía, poesía y religión, según las enseñanzas de Confucio y Lao-tse.</li>
+          <li><b>Grecia:</b> la gimnasia y el pensamiento occidental, con Sócrates, Platón, Aristóteles, Aristófanes, Demócrito e Isócrates. Música, estética, poesía, literatura y filosofía.</li>
+          <li><b>Roma:</b> la lengua latina, la literatura clásica, la ingeniería, el derecho, la administración y la arquitectura.</li>
+        </ul>
+      </article>
+      <article class="stage reveal">
+        <span class="tag">Etapa 03 · Feudalismo</span>
+        <h3>Escolástica y primeras universidades</h3>
+        <p class="sub2">Siglos XII–XIII y XIV–XVI</p>
+        <ul>
+          <li>Surge la escolástica y se crean las universidades medievales, con sus propias escuelas.</li>
+          <li>Se instruye a los hijos en casas o talleres: escribir, calcular y hablar en el idioma natal.</li>
+          <li>Se publica un libreto para la instrucción y la educación cristiana de los niños.</li>
+          <li>Comenio (1592–1670) es el primero en plantear el término <i>didáctica</i> en su <i>Didáctica Magna</i>, libro que sienta las bases del proceso de enseñanza-aprendizaje.</li>
+        </ul>
+      </article>
+      <article class="stage reveal">
+        <span class="tag">Etapa 04 · Capitalismo</span>
+        <h3>La pedagogía «tradicional»</h3>
+        <p class="sub2">Comienza en Francia, siglos XVII y XVIII</p>
+        <ul>
+          <li>Florecen científicos y escritores como Galileo Galilei, René Descartes, Isaac Newton y Jean-Jacques Rousseau (1712–1778), con gran influencia sobre la pedagogía.</li>
+          <li>Kant, referente filosófico de la escuela tradicional, considera que esta es la mejor forma de preparar al niño para la vida.</li>
+          <li>La escuela tradicional significó un cambio importante en el estilo y la orientación de la enseñanza. Con el tiempo se volvió un sistema rígido y poco dinámico.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRECURSORES -->
+<section class="band" id="precursores" aria-labelledby="h-pr">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Fundamentos · 04</p>
+      <h2 id="h-pr">Principales precursores de la pedagogía como ciencia</h2>
+      <p class="sub">Kant, Durkheim y el idealismo alemán aportan elementos para entender cómo se conformó la pedagogía y su relación con la educación.</p>
+    </div>
+    <div class="prec">
+      <article class="pcard reveal">
+        <span class="stance">Una disciplina científica</span>
+        <h3>Immanuel Kant</h3>
+        <p>Propone construir una disciplina científica, teórica y práctica, basada en principios, experimentación y reflexión sobre prácticas concretas.</p>
+      </article>
+      <article class="pcard reveal">
+        <span class="stance">Postura positivista</span>
+        <h3>Émile Durkheim</h3>
+        <p>Inauguró en la Sorbona, en Francia, en 1902, el primer curso sobre «La ciencia de la educación». Sostiene que es indispensable construir un saber mediante reglas metodológicas que garanticen su carácter científico.</p>
+      </article>
+      <article class="pcard reveal">
+        <span class="stance">Pedagogía trascendente e idealista</span>
+        <h3>Hegel y el idealismo alemán</h3>
+        <p>Dan a la pedagogía un estatus más trascendental, capaz de darle sentido a la existencia humana.</p>
+      </article>
+    </div>
+    <div class="what reveal">
+      <h3>¿Qué es la pedagogía hoy?</h3>
+      <p>La pedagogía no consiste solo en cumplir el rol de docente: también se dedica al aprendizaje y a entender de qué manera se produce.</p>
+      <p>Es una ciencia social e interdisciplinar, enfocada en la investigación y la reflexión de las teorías educativas en todas las etapas de la vida, no solo en la infancia. El término «pedagogía» ha evolucionado hasta referirse a una ciencia dedicada al estudio de la educación como un fenómeno complejo y multirreferencial.</p>
+      <ul class="disc" aria-label="Ciencias de las que se nutre la pedagogía">
+        <li><a href="https://es.wikipedia.org/wiki/Sociolog%C3%ADa" target="_blank" rel="noopener">Sociología</a></li><li><a href="https://es.wikipedia.org/wiki/Historia" target="_blank" rel="noopener">Historia</a></li><li><a href="https://es.wikipedia.org/wiki/Antropolog%C3%ADa" target="_blank" rel="noopener">Antropología</a></li><li><a href="https://es.wikipedia.org/wiki/Filosof%C3%ADa" target="_blank" rel="noopener">Filosofía</a></li><li><a href="https://es.wikipedia.org/wiki/Psicolog%C3%ADa" target="_blank" rel="noopener">Psicología</a></li><li><a href="https://es.wikipedia.org/wiki/Pol%C3%ADtica" target="_blank" rel="noopener">Política</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA DE SALAS -->
+<section class="band" id="salas" aria-labelledby="h-salas-map">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Planta museográfica · 05</p>
+      <h2 id="h-salas-map">Tres salas permanentes</h2>
+      <p class="sub">Explora los tres puntos de inflexión que redefinieron qué significa enseñar y aprender.</p>
+    </div>
+    <div class="rooms">
+      <a class="room reveal" href="#sala-1" style="--pos:35% 28%">
+        <img src="platon.jpg" alt="" loading="lazy" decoding="async">
+        <span class="room-in">
+          <span class="room-n">Antigüedad</span>
+          <span class="room-t">La paideia griega</span>
+          <span class="room-p">Siglos V–IV a. C.</span>
+        </span>
+      </a>
+      <a class="room reveal" href="#sala-2" style="--pos:65% 35%">
+        <img src="comenio.jpg" alt="" loading="lazy" decoding="async">
+        <span class="room-in">
+          <span class="room-n">Modernidad</span>
+          <span class="room-t">Comenio y la Didáctica Magna</span>
+          <span class="room-p">1657 · Ámsterdam</span>
+        </span>
+      </a>
+      <a class="room reveal" href="#sala-3" style="--pos:50% 55%">
+        <img src="aula.jpg" alt="" loading="lazy" decoding="async">
+        <span class="room-in">
+          <span class="room-n">Contemporaneidad</span>
+          <span class="room-t">La Escuela Nueva</span>
+          <span class="room-p">Fines del siglo XIX y siglo XX</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SALA I -->
+<section class="band" id="sala-1" aria-labelledby="h-s1">
+  <div class="wrap sala">
+    <div class="sala-media reveal">
+      <figure class="frame" tabindex="0">
+        <div class="photo" style="--pos:35% 26%"><img src="platon.jpg" alt="Detalle de La escuela de Atenas con Platón señalando hacia arriba y figuras filosóficas reunidas" loading="lazy" decoding="async"></div>
+        <figcaption class="plate">Pieza 01 · La escuela de Atenas (detalle con Platón)</figcaption>
+      </figure>
+    </div>
+    <div class="sala-body reveal">
+      <div class="sala-head">
+        <h2 id="h-s1">La paideia griega</h2>
+        <p class="period">Siglos V–IV a. C. · Atenas</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Contenido de la primera sala">
+        <button class="tab" role="tab" id="t1-0" aria-controls="p1-0" aria-selected="true" type="button">Qué ocurrió</button>
+        <button class="tab" role="tab" id="t1-1" aria-controls="p1-1" aria-selected="false" tabindex="-1" type="button">Interpretación</button>
+        <button class="tab" role="tab" id="t1-2" aria-controls="p1-2" aria-selected="false" tabindex="-1" type="button">Aporte</button>
+        <button class="tab" role="tab" id="t1-3" aria-controls="p1-3" aria-selected="false" tabindex="-1" type="button">Hoy en el aula</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p1-0" aria-labelledby="t1-0">
+        <p>En la Atenas clásica la educación se entendió como <b>paideia</b>: formar al ciudadano completo, no solo transmitir un oficio. Los niños acudían a maestros de gramática, música y gimnasia, y un esclavo, el <i>paidagogos</i> («el que conduce al niño»), los acompañaba hasta la escuela. De esa palabra viene el nombre de nuestra disciplina.</p>
+        <p>Sócrates enseñaba preguntando, con el método de la mayéutica. Platón fundó la Academia hacia el 387 a. C. y Aristóteles, el Liceo hacia el 335 a. C.</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p1-1" aria-labelledby="t1-1" hidden>
+        <p>Con la paideia la educación pasa a ser un problema filosófico: qué debe aprender una persona, para qué y cómo. El cuerpo, el carácter y la razón se forman juntos, y la enseñanza queda subordinada a un ideal de ser humano y de sociedad.</p>
+        <p><b>Valoración crítica.</b> Fue un proyecto para una minoría. Quedaban fuera las mujeres, los esclavos y los extranjeros, por lo que la idea de formación integral nació sin ser universal.</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p1-2" aria-labelledby="t1-2" hidden>
+        <ul>
+          <li><b>El concepto y la pregunta de fondo.</b> La pedagogía nace como reflexión sobre cómo conducir la formación de una persona.</li>
+          <li><b>El diálogo como método.</b> Preguntar para que el estudiante construya su propia comprensión.</li>
+          <li><b>La formación integral.</b> Gimnasia, música y letras como partes de una misma educación.</li>
+          <li><b>Instituciones de estudio superior.</b> La Academia y el Liceo son antecedentes de la vida universitaria.</li>
+        </ul>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p1-3" aria-labelledby="t1-3" hidden>
+        <p>La herencia de la paideia está en el debate y las preguntas generadoras, en los círculos de diálogo y en un currículo que incluye arte, educación física y valores junto a las áreas académicas.</p>
+        <p><b>En Lengua y Literatura:</b> leer un texto clásico y conducir la clase con preguntas hasta que cada estudiante pueda sustentar su interpretación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SALA II -->
+<section class="band" id="sala-2" aria-labelledby="h-s2">
+  <div class="wrap sala">
+    <div class="sala-media reveal">
+      <figure class="frame" tabindex="0">
+        <div class="photo" style="--pos:64% 38%"><img src="comenio.jpg" alt="Representación de Comenio con un libro antiguo en un estudio rodeado de volúmenes y globos terráqueos" loading="lazy" decoding="async"></div>
+        <figcaption class="plate">Pieza 02 · Johannes Amos Comenius y su gabinete de estudio (1657)</figcaption>
+      </figure>
+    </div>
+    <div class="sala-body reveal">
+      <div class="sala-head">
+        <h2 id="h-s2">Comenio y la Didáctica Magna</h2>
+        <p class="period">1657 · Ámsterdam · primera redacción en la década de 1630</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Contenido de la segunda sala">
+        <button class="tab" role="tab" id="t2-0" aria-controls="p2-0" aria-selected="true" type="button">Qué ocurrió</button>
+        <button class="tab" role="tab" id="t2-1" aria-controls="p2-1" aria-selected="false" tabindex="-1" type="button">Interpretación</button>
+        <button class="tab" role="tab" id="t2-2" aria-controls="p2-2" aria-selected="false" tabindex="-1" type="button">Aporte</button>
+        <button class="tab" role="tab" id="t2-3" aria-controls="p2-3" aria-selected="false" tabindex="-1" type="button">Hoy en el aula</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p2-0" aria-labelledby="t2-0">
+        <p>Johannes Amos Comenius (Jan Amos Komenský, 1592–1670), pastor y pedagogo moravo, propone en su <b>Didáctica Magna</b> un arte universal de enseñar: <i>omnes omnia docere</i>, «enseñar todo a todos». La obra se publicó en latín en 1657, dentro de sus <i>Opera didactica omnia</i>.</p>
+        <p>Comenio organiza la enseñanza en grados según la edad, pide seguir el orden de la naturaleza y defiende aprender a partir de los sentidos. En 1658 publica <b>Orbis Pictus</b>, considerado uno de los primeros libros de texto ilustrados para niños.</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p2-1" aria-labelledby="t2-1" hidden>
+        <p>Con Comenio enseñar deja de ser una práctica de cada maestro y se convierte en un saber con método propio. Por eso se le reconoce como cimiento de la didáctica y como figura clave en el camino de la pedagogía hacia su condición de ciencia independiente.</p>
+        <p><b>Valoración crítica.</b> Su universalismo era audaz para el siglo XVII, porque incluía a niñas y niños, ricos y pobres. Sus límites son el marco religioso desde el que escribe y la confianza en que un método único basta para que todos aprendan.</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p2-2" aria-labelledby="t2-2" hidden>
+        <ul>
+          <li><b>Educación para todos.</b> Plantea la enseñanza como derecho y no como privilegio.</li>
+          <li><b>Graduación y secuencia.</b> Los contenidos se ordenan de lo simple a lo complejo y por etapas de edad.</li>
+          <li><b>Aprendizaje desde los sentidos.</b> La imagen y la experiencia preceden a la explicación abstracta.</li>
+          <li><b>El texto escolar.</b> Aparece el libro pensado para enseñar, con imágenes y lenguaje adecuados al niño.</li>
+        </ul>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p2-3" aria-labelledby="t2-3" hidden>
+        <p>Su huella está en los sistemas escolares organizados por niveles, como la EGB y el BGU, en la educación como derecho de todos y en el uso de materiales visuales y multimedia para introducir un tema.</p>
+        <p><b>En Lengua y Literatura:</b> secuenciar la lectura desde cuentos breves hasta textos complejos y apoyar la comprensión con imágenes e infografías.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SALA III -->
+<section class="band" id="sala-3" aria-labelledby="h-s3">
+  <div class="wrap sala">
+    <div class="sala-media reveal">
+      <figure class="frame" tabindex="0">
+        <div class="photo" style="--pos:50% 52%"><img src="aula.jpg" alt="Aula luminosa con pupitres, pizarra verde, ventanales y disposición abierta del espacio escolar" loading="lazy" decoding="async"></div>
+        <figcaption class="plate">Pieza 03 · Espacio escolar y reorganización del aula</figcaption>
+      </figure>
+    </div>
+    <div class="sala-body reveal">
+      <div class="sala-head">
+        <h2 id="h-s3">La Escuela Nueva</h2>
+        <p class="period">Finales del siglo XIX y primeras décadas del XX · Europa y América</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Contenido de la tercera sala">
+        <button class="tab" role="tab" id="t3-0" aria-controls="p3-0" aria-selected="true" type="button">Qué ocurrió</button>
+        <button class="tab" role="tab" id="t3-1" aria-controls="p3-1" aria-selected="false" tabindex="-1" type="button">Interpretación</button>
+        <button class="tab" role="tab" id="t3-2" aria-controls="p3-2" aria-selected="false" tabindex="-1" type="button">Aporte</button>
+        <button class="tab" role="tab" id="t3-3" aria-controls="p3-3" aria-selected="false" tabindex="-1" type="button">Hoy en el aula</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p3-0" aria-labelledby="t3-0">
+        <p>Frente a una escuela tradicional centrada en el maestro, el libro y la memoria, surge un movimiento que coloca al estudiante en el centro. Se asocian a él <b>John Dewey</b>, que propone aprender haciendo (<i>Democracia y educación</i>, 1916), <b>María Montessori</b> (Casa dei Bambini, 1907), <b>Ovide Decroly</b> y <b>Adolphe Ferrière</b>, quien difundió el término «escuela activa».</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p3-1" aria-labelledby="t3-1" hidden>
+        <p>La pregunta cambia: ya no es solo «qué debe enseñar el maestro», sino «cómo aprende el niño». La experiencia, el interés y la actividad pasan a ser el motor del aprendizaje, y la escuela se concibe como una pequeña comunidad democrática. Con ello se prepara el terreno para el constructivismo y el socioconstructivismo.</p>
+        <p><b>Valoración crítica.</b> Aplicar estas ideas exigía recursos, grupos reducidos y una formación docente que no siempre existían, por lo que su alcance fue desigual.</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p3-2" aria-labelledby="t3-2" hidden>
+        <ul>
+          <li><b>Aprendizaje activo.</b> Se aprende resolviendo, construyendo y experimentando.</li>
+          <li><b>El docente como guía.</b> Orienta el proceso y deja de ser la única fuente del saber.</li>
+          <li><b>Atención a las diferencias individuales.</b> El ritmo y el interés de cada estudiante importan.</li>
+          <li><b>Escuela y vida.</b> Los contenidos se conectan con situaciones reales y con la convivencia democrática.</li>
+        </ul>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p3-3" aria-labelledby="t3-3" hidden>
+        <p>Se reconoce en el aprendizaje basado en proyectos y en problemas, en el aula invertida, en el trabajo cooperativo y en un currículo que, como el ecuatoriano de 2016, se organiza en destrezas con criterios de desempeño, es decir, en aprendizajes que se demuestran haciendo.</p>
+        <p><b>En Lengua y Literatura:</b> talleres de escritura y proyectos en los que el curso produce sus propios textos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIGENCIA -->
+<section class="band" id="vigente" aria-labelledby="h-v">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">PROYECCIÓN · 06</p>
+      <h2 id="h-v">¿Qué permanece vigente hoy?</h2>
+      <p class="sub">Cada hecho de las salas anteriores sigue organizando prácticas del aula actual. Toca cualquier ficha para girarla.</p>
+    </div>
+    <div class="flips">
+      <article class="flip reveal">
+        <div class="face front">
+          <span class="from">Paideia griega</span>
+          <h3>Formación integral y diálogo</h3>
+          <p>La idea de que educar es formar a toda la persona y no solo transmitir datos.</p>
+          <button class="flip-toggle" type="button">Ver cómo vive hoy →</button>
+        </div>
+        <div class="face back">
+          <span class="from">Hoy en el aula</span>
+          <p class="now">Debate, preguntas generadoras, educación en valores, arte y deporte dentro del currículo.</p>
+          <p><b>En Lengua y Literatura:</b> un círculo de lectura en el que el docente solo hace preguntas y cada estudiante sustenta su interpretación con argumentos.</p>
+          <button class="flip-toggle" type="button">← Volver</button>
+        </div>
+      </article>
+      <article class="flip reveal">
+        <div class="face front">
+          <span class="from">Comenio</span>
+          <h3>Educación para todos, por grados y con imágenes</h3>
+          <p>La convicción de que enseñar tiene método y de que todos pueden aprender.</p>
+          <button class="flip-toggle" type="button">Ver cómo vive hoy →</button>
+        </div>
+        <div class="face back">
+          <span class="from">Hoy en el aula</span>
+          <p class="now">Niveles como EGB y BGU, educación como derecho, recursos visuales y multimedia.</p>
+          <p><b>En Lengua y Literatura:</b> secuenciar un género textual de lo simple a lo complejo y presentarlo primero con imágenes e infografías, antes de pedir análisis.</p>
+          <button class="flip-toggle" type="button">← Volver</button>
+        </div>
+      </article>
+      <article class="flip reveal">
+        <div class="face front">
+          <span class="from">Escuela Nueva</span>
+          <h3>El estudiante como protagonista</h3>
+          <p>La idea de que se aprende haciendo y de que el docente guía el proceso.</p>
+          <button class="flip-toggle" type="button">Ver cómo vive hoy →</button>
+        </div>
+        <div class="face back">
+          <span class="from">Hoy en el aula</span>
+          <p class="now">Aprendizaje basado en proyectos, aula invertida, trabajo cooperativo.</p>
+          <p><b>En Lengua y Literatura:</b> un taller de escritura en el que el curso produce una antología de relatos propios, con revisión entre pares.</p>
+          <button class="flip-toggle" type="button">← Volver</button>
+        </div>
+      </article>
+    </div>
+    <blockquote class="close reveal">
+      Cambian los medios: la pizarra, el libro ilustrado, la pantalla, la inteligencia artificial. Permanece la pregunta que ya se hacían en Atenas: ¿qué persona queremos formar y cómo?
+    </blockquote>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="band" id="quiz" aria-labelledby="h-q">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Cierre · 07</p>
+      <h2 id="h-q">Pon a prueba tu recorrido</h2>
+      <p class="sub">Cinco preguntas breves sobre las piezas, autores y salas que acabas de visitar.</p>
+    </div>
+    <div class="quiz reveal" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- REFERENCIAS -->
+<section class="band" id="referencias" aria-labelledby="h-r">
+  <div class="wrap">
+    <p class="eyebrow">Bibliografía · 08</p>
+    <h2 id="h-r" class="refs-title">Referencias</h2>
+    <ol class="refs">
+      <li>Comenio, J. A. (1657). <i>Didáctica Magna</i>. Ámsterdam. <a href="https://www.ecured.cu/Did%C3%A1ctica_Magna" target="_blank" rel="noopener">EcuRed: Didáctica Magna</a></li>
+      <li>Dewey, J. (1916). <i>Democracy and education</i> (original en inglés de <i>Democracia y educación</i>). <a href="https://www.gutenberg.org/ebooks/852" target="_blank" rel="noopener">Proyecto Gutenberg</a></li>
+      <li>Freire, P. (1970). <i>Pedagogía del oprimido</i>. <a href="https://dn721903.ca.archive.org/0/items/freire-pedagogia-del-oprimido/freire-pedagogia-del-oprimido_text.pdf" target="_blank" rel="noopener">Internet Archive (texto)</a></li>
+      <li>Herbart, J. F. (1806). <i>Pedagogía general derivada del fin de la educación</i>. Semblanza de su obra: <a href="https://webarchive.unesco.org/web/20191121002118/http://www.ibe.unesco.org/sites/default/files/herbarte.pdf" target="_blank" rel="noopener">UNESCO, Oficina Internacional de Educación</a></li>
+      <li>Jaeger, W. (1933). <i>Paideia: los ideales de la cultura griega</i>. <a href="https://libcat.library.tamu.edu/Record/in00000305934/TOC" target="_blank" rel="noopener">Registro bibliográfico (edición en inglés)</a></li>
+      <li>Ministerio de Educación del Ecuador (2016). <i>Currículo de los niveles de educación obligatoria</i>. <a href="https://siteal.iiep.unesco.org/bdnp/2968/curriculo-niveles-educacion-obligatoria-subnivel-preparatoria" target="_blank" rel="noopener">SITEAL, UNESCO</a></li>
+      <li>Platón (s. IV a. C.). <i>La República</i>. <a href="https://www.educ.ar/recursos/152527/la-rep%C3%BAblica,-de" target="_blank" rel="noopener">Educ.ar</a></li>
+      <li>Quintiliano (hacia el año 95). <i>Institutio oratoria</i>. <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/home.html" target="_blank" rel="noopener">LacusCurtius, Universidad de Chicago (traducción al inglés)</a></li>
+      <li>Rousseau, J.-J. (1762). <i>Emilio, o de la educación</i>. <a href="https://www.letrasabiertas.gba.gob.ar/media/static/files/Rousseau_Jean-Jacques._Emilio_o_la_educacion.pdf" target="_blank" rel="noopener">Letras Abiertas (PDF)</a></li>
+      <li>Vygotsky, L. S. (1979). <i>El desarrollo de los procesos psicológicos superiores</i>. <a href="https://www.academia.edu/96542537/" target="_blank" rel="noopener">Academia.edu</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Fundamentos de la educación y teorías pedagógicas<br>Maestría en Investigación en Educación · Gerardo · diciembre de 2026</p>
+    <a class="btn btn-sm" href="#inicio">Volver al inicio ↑</a>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Volver al inicio">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
