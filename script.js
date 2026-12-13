@@ -1,6 +1,6 @@
 /* Museo virtual: Un recorrido histórico por la evolución de la educación y la pedagogía
-   JavaScript sin dependencias. Navegación, índice y carrusel de figuras, línea de tiempo,
-   pestañas de salas, tarjetas 3D y quiz. */
+   JavaScript sin dependencias. Secciones: navegación, hero, revelado, carrusel,
+   línea de tiempo, pestañas de salas, tarjetas que giran y quiz. */
 (function () {
   'use strict';
 
@@ -16,31 +16,31 @@
     { date: 'Orígenes', name: 'Comunidades primitivas', icon: 'i-people',
       text: 'No existe la escuela. La educación surge como transferencia espontánea y natural de saberes simples a las nuevas generaciones, de padres a hijos, hasta formar hábitos y costumbres. Los niños imitan oficios, escuchan relatos y asumen las normas por transmisión oral.',
       idea: 'Educar es socializar: la cultura pasa de una generación a otra.' },
-    { date: 'c. 3000 – s. V a. C.', name: 'Antiguo Oriente', icon: 'i-pyramid',
-      text: 'La enseñanza se apoya en la religión y en las tradiciones de cada pueblo (India, China, Persia, Egipto). En Egipto y Mesopotamia surgen escuelas ligadas a templos y palacios para formar escribas, y en Egipto se enseñan escritura, ciencias, matemáticas y arquitectura. En China, la filosofía, la poesía y la religión siguen a Confucio (551–479 a. C.) y Lao-tse.',
+    { date: 'c. 3000 a. C. - s. V a. C.', name: 'Antiguo Oriente', icon: 'i-pyramid',
+      text: 'La enseñanza se apoya en la religión y en las tradiciones de cada pueblo (India, China, Persia, Egipto). En Egipto y Mesopotamia surgen escuelas ligadas a templos y palacios para formar escribas, y en Egipto se enseñan escritura, ciencias, matemáticas y arquitectura. En China, la filosofía, la poesía y la religión siguen a Confucio (551-479 a. C.) y Lao-tse.',
       idea: 'La escritura crea la escuela: se enseña de forma sistemática para una función social.' },
-    { date: 'Siglos V–IV a. C.', name: 'Grecia clásica: la paideia', icon: 'i-columns', sala: 'sala-1', salaLabel: 'La paideia griega',
+    { date: 'Siglos V-IV a. C.', name: 'Grecia clásica: la paideia', icon: 'i-columns', sala: 'sala-1', salaLabel: 'Sala I',
       text: 'La paideia concibe la educación como formación integral del ciudadano. Sócrates, Platón y Aristóteles convierten el educar en objeto de reflexión filosófica. La formación incluye gimnasia, música, estética, poesía, literatura y filosofía.',
       idea: 'Formar a la persona completa mediante el diálogo, la gimnasia, la música y las letras.' },
     { date: 'Siglo I d. C.', name: 'Roma y Quintiliano', icon: 'i-arch',
       text: 'Roma aporta la lengua latina, la literatura clásica, el derecho, la administración, la ingeniería y la arquitectura. Quintiliano, en su Institutio oratoria (hacia el año 95), describe la formación del orador desde la infancia, pide atender al carácter de cada niño y prefiere el estímulo al castigo.',
       idea: 'La enseñanza debe adaptarse al niño y motivarlo.' },
-    { date: 'Siglos XII–XIII', name: 'Edad Media y universidades', icon: 'i-tower',
+    { date: 'Siglos XII-XIII', name: 'Edad Media: escuelas y universidades', icon: 'i-tower',
       text: 'La educación se organiza en escuelas monásticas y catedralicias. Nacen las universidades (Bolonia, París, Oxford) y el método escolástico: leer, plantear la cuestión y disputar. Se publica un libreto para la instrucción y la educación cristiana de los niños.',
       idea: 'La enseñanza se institucionaliza y el debate académico se formaliza.' },
-    { date: 'Siglos XV–XVI', name: 'Humanismo y Renacimiento', icon: 'i-star',
+    { date: 'Siglos XV-XVI', name: 'Humanismo y Renacimiento', icon: 'i-star',
       text: 'Humanistas como Vittorino da Feltre y Erasmo reivindican los estudios humanísticos, el juego y el trato respetuoso en la enseñanza.',
       idea: 'El ser humano y su formación integral vuelven al centro.' },
-    { date: '1657', name: 'Comenio y la Didáctica Magna', icon: 'i-book', sala: 'sala-2', salaLabel: 'Comenio y la Didáctica Magna',
+    { date: '1657', name: 'Comenio y la Didáctica Magna', icon: 'i-book', sala: 'sala-2', salaLabel: 'Sala II',
       text: 'La Didáctica Magna propone enseñar todo a todos, por grados y desde los sentidos. Nace una didáctica con método propio.',
       idea: 'Enseñar es un arte con método y un derecho universal.' },
-    { date: 'Siglos XVIII–XIX', name: 'Ilustración y pedagogía científica', icon: 'i-bulb',
+    { date: 'Siglos XVIII-XIX', name: 'Ilustración y pedagogía científica', icon: 'i-bulb',
       text: 'Rousseau (Emilio, 1762) sostiene que la infancia tiene naturaleza propia. Pestalozzi educa con intuición y afecto. Herbart (1806) apoya la pedagogía en la ética y la psicología.',
       idea: 'La pedagogía se afirma como disciplina con base teórica.' },
-    { date: 'Fines s. XIX – s. XX', name: 'La Escuela Nueva', icon: 'i-sprout', sala: 'sala-3', salaLabel: 'La Escuela Nueva',
+    { date: 'Fines s. XIX - s. XX', name: 'La Escuela Nueva', icon: 'i-sprout', sala: 'sala-3', salaLabel: 'Sala III',
       text: 'Dewey, Montessori, Decroly y Ferrière proponen una escuela activa que parte de la experiencia y el interés del estudiante.',
       idea: 'Se aprende haciendo, y el docente guía el proceso.' },
-    { date: 'Siglos XX–XXI', name: 'Pedagogía contemporánea', icon: 'i-network',
+    { date: 'Siglos XX-XXI', name: 'Pedagogía contemporánea', icon: 'i-network',
       text: 'Piaget y Vygotsky explican cómo se construye el conocimiento. Freire plantea una pedagogía crítica. Las tecnologías digitales y la inteligencia artificial abren nuevos entornos de aprendizaje.',
       idea: 'El aprendizaje es un proceso social, crítico y mediado por herramientas.' }
   ];
@@ -59,33 +59,33 @@
   };
 
   var FIGS = [
-    { name: 'Platón', years: 'c. 427–347 a. C.', era: 'Grecia clásica', role: 'Filósofo griego y fundador de la Academia, hacia el 387 a. C.',
-      ideas: ['La educación conduce el alma hacia el conocimiento y la virtud.', 'En La República propone formar al ciudadano por etapas.', 'Su Academia fue modelo de estudio superior organizado.'], sala: 'sala-1', salaLabel: 'La paideia griega',
-      img: 'platon.jpg', pos: '34% 28%', alt: 'Detalle de La escuela de Atenas con Platón' },
-    { name: 'Comenio', years: '1592–1670', era: 'Siglo XVII', role: 'Pedagogo moravo, autor de la Didáctica Magna.',
-      ideas: ['Enseñar todo a todos: la educación como derecho universal.', 'Organiza la enseñanza por grados y según el orden de la naturaleza.', 'Orbis Pictus (1658) lleva la imagen al libro escolar.'], sala: 'sala-2', salaLabel: 'Comenio y la Didáctica Magna',
-      img: 'comenio.jpg', pos: '66% 24%', alt: 'Representación de Comenio con un libro antiguo en su estudio' },
-    { name: 'Rousseau', years: '1712–1778', era: 'Ilustración', role: 'Filósofo ilustrado, autor de Emilio (1762).',
+    { name: 'Platón', years: 'c. 427-347 a. C.', era: 'Grecia clásica', role: 'Filósofo griego y fundador de la Academia, hacia el 387 a. C.',
+      ideas: ['La educación conduce el alma hacia el conocimiento y la virtud.', 'En La República propone formar al ciudadano por etapas.', 'Su Academia fue modelo de estudio superior organizado.'], sala: 'sala-1', salaLabel: 'Sala I',
+      img: 'platon.jpg', pos: '24% 30%', alt: 'Detalle de La escuela de Atenas, de Rafael, con Platón y Aristóteles conversando' },
+    { name: 'Comenio', years: '1592-1670', era: 'Siglo XVII', role: 'Pedagogo moravo, autor de la Didáctica Magna.',
+      ideas: ['Enseñar todo a todos: la educación como derecho universal.', 'Organiza la enseñanza por grados y según el orden de la naturaleza.', 'Orbis Pictus (1658) lleva la imagen al libro escolar.'], sala: 'sala-2', salaLabel: 'Sala II',
+      img: 'comenio.jpg', pos: '78% 40%', alt: 'Representación de Comenio con un libro antiguo en un estudio' },
+    { name: 'Rousseau', years: '1712-1778', era: 'Ilustración', role: 'Filósofo ilustrado, autor de Emilio (1762).',
       ideas: ['La infancia tiene una naturaleza propia que la educación debe respetar.', 'Defiende aprender de la experiencia y no solo del libro.', 'Prepara el camino de las pedagogías centradas en el niño.'],
-      img: 'rousseau.jpg', pos: '50% 24%', alt: 'Retrato pintado de Jean-Jacques Rousseau' },
-    { name: 'Pestalozzi', years: '1746–1827', era: 'Siglos XVIII–XIX', role: 'Pedagogo suizo de la educación popular.',
+      img: 'rousseau.jpg', pos: '50% 18%', alt: 'Retrato pintado de Rousseau' },
+    { name: 'Pestalozzi', years: '1746-1827', era: 'Siglos XVIII-XIX', role: 'Pedagogo suizo de la educación popular.',
       ideas: ['Educar con intuición, afecto y actividad: cabeza, corazón y manos.', 'Educa a niños pobres y huérfanos, como en Stans (1799).', 'Su método influyó en la formación de maestros y en la escuela primaria.'],
-      img: 'pestalozzi.jpg', pos: '50% 22%', alt: 'Retrato pintado de Johann Heinrich Pestalozzi' },
-    { name: 'Dewey', years: '1859–1952', era: 'Escuela Nueva', role: 'Filósofo y pedagogo estadounidense.',
-      ideas: ['Aprender haciendo: la experiencia es la base del conocimiento.', 'La escuela como comunidad democrática (Democracia y educación, 1916).', 'El docente guía mientras el estudiante resuelve problemas reales.'], sala: 'sala-3', salaLabel: 'La Escuela Nueva',
-      img: 'dewey.jpg', pos: '50% 16%', alt: 'Retrato fotográfico de John Dewey' },
-    { name: 'Montessori', years: '1870–1952', era: 'Escuela Nueva', role: 'Médica y pedagoga italiana.',
+      img: 'pestalozzi.jpg', pos: '50% 15%', alt: 'Retrato pintado de Pestalozzi' },
+    { name: 'Dewey', years: '1859-1952', era: 'Escuela Nueva', role: 'Filósofo y pedagogo estadounidense.',
+      ideas: ['Aprender haciendo: la experiencia es la base del conocimiento.', 'La escuela como comunidad democrática (Democracia y educación, 1916).', 'El docente guía mientras el estudiante resuelve problemas reales.'], sala: 'sala-3', salaLabel: 'Sala III',
+      img: 'dewey.jpg', pos: '50% 15%', alt: 'Retrato fotográfico de John Dewey' },
+    { name: 'Montessori', years: '1870-1952', era: 'Escuela Nueva', role: 'Médica y pedagoga italiana.',
       ideas: ['Casa dei Bambini (1907): un ambiente preparado para la autonomía del niño.', 'Materiales concretos que el niño manipula y elige por interés.', 'El adulto observa y acompaña, sin imponer el ritmo.'],
-      img: 'montessori.jpg', pos: '50% 22%', alt: 'Retrato fotográfico de María Montessori' },
-    { name: 'Piaget', years: '1896–1980', era: 'Siglo XX', role: 'Psicólogo suizo, creador de la epistemología genética.',
+      img: 'montessori.jpg', pos: '50% 25%', alt: 'Retrato fotográfico de María Montessori' },
+    { name: 'Piaget', years: '1896-1980', era: 'Siglo XX', role: 'Psicólogo suizo, creador de la epistemología genética.',
       ideas: ['El conocimiento se construye por la acción del sujeto sobre su entorno.', 'Describe etapas del desarrollo cognitivo.', 'Es una de las bases del constructivismo en educación.'],
-      img: 'piaget.jpg', pos: '52% 24%', alt: 'Retrato fotográfico de Jean Piaget' },
-    { name: 'Vygotsky', years: '1896–1934', era: 'Siglo XX', role: 'Psicólogo soviético, enfoque sociocultural.',
+      img: 'piaget.jpg', pos: '50% 20%', alt: 'Retrato fotográfico de Jean Piaget' },
+    { name: 'Vygotsky', years: '1896-1934', era: 'Siglo XX', role: 'Psicólogo soviético, enfoque sociocultural.',
       ideas: ['El aprendizaje es social y está mediado por el lenguaje y la cultura.', 'Zona de desarrollo próximo: lo que se logra con ayuda de otros.', 'Es base del socioconstructivismo y del aprendizaje colaborativo.'],
-      img: 'vygotsky.jpg', pos: '50% 22%', alt: 'Retrato fotográfico de Lev Vygotsky' },
-    { name: 'Freire', years: '1921–1997', era: 'Pedagogía crítica', role: 'Pedagogo brasileño, autor de Pedagogía del oprimido (1970).',
-      ideas: ['La educación es un acto de diálogo, conciencia crítica y liberación.', 'Critica la «educación bancaria» centrada en el depósito mecánico de datos.', 'Parte de la realidad y la palabra de quienes aprenden.'],
-      img: 'freire.jpg', pos: '52% 26%', alt: 'Retrato fotográfico de Paulo Freire en su biblioteca' }
+      img: 'vygotsky.jpg', pos: '50% 20%', alt: 'Retrato fotográfico de Lev Vygotsky' },
+    { name: 'Paulo Freire', years: '1921-1997', era: 'Pedagogía crítica', role: 'Educador brasileño, autor de Pedagogía del oprimido (1970).',
+      ideas: ['La educación como práctica de la libertad, con diálogo y conciencia crítica.', 'Critica la educación «bancaria» y propone problematizar la realidad.', 'Su alfabetización parte de la palabra y la realidad del estudiante.'],
+      img: 'freire.jpg', pos: '40% 20%', alt: 'Retrato fotográfico de Paulo Freire' }
   ];
 
   var QUIZ = [
@@ -113,16 +113,6 @@
   var toTop = $('#toTop');
   var heroImg = $('.hero-img');
 
-  function handleImgError(img) {
-    img.classList.add('is-missing');
-    if (img.parentElement && img.parentElement.classList.contains('fig-photo')) {
-      img.parentElement.classList.add('is-empty');
-    }
-  }
-  $$('img').forEach(function (img) {
-    img.addEventListener('error', function () { handleImgError(img); });
-  });
-
   function setMenu(open) {
     nav.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -131,28 +121,49 @@
   menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      var y = window.pageYOffset || root.scrollTop || 0;
-      var max = root.scrollHeight - window.innerHeight;
-      bar.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
-      nav.classList.toggle('solid', y > 36);
-      toTop.classList.toggle('show', y > window.innerHeight * 0.75);
-      if (!reduce && heroImg && y < window.innerHeight * 1.3) {
-        heroImg.style.setProperty('--py', Math.min(y * 0.14, 110).toFixed(1) + 'px');
-      }
-    });
+  /* Estado del menú y del botón de subir: centinelas observados con IntersectionObserver (sin listener de scroll).
+     La barra de progreso y el parallax del hero van con CSS (animation-timeline); solo los navegadores
+     sin esa función usan el respaldo con requestAnimationFrame. */
+  function sentinel(top) {
+    var s = document.createElement('div');
+    s.setAttribute('aria-hidden', 'true');
+    s.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden;top:' + top;
+    document.body.appendChild(s);
+    return s;
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  document.body.style.position = 'relative';
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { nav.classList.toggle('solid', !en[0].isIntersecting); }).observe(sentinel('40px'));
+    new IntersectionObserver(function (en) { toTop.classList.toggle('show', !en[0].isIntersecting); }).observe(sentinel('80vh'));
+  } else {
+    nav.classList.add('solid');
+    toTop.classList.add('show');
+  }
+
+  var nativeScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+  if (!nativeScroll) {
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var y = window.pageYOffset || root.scrollTop || 0;
+        var max = root.scrollHeight - window.innerHeight;
+        bar.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+        if (!reduce && heroImg && y < window.innerHeight * 1.3) {
+          heroImg.style.setProperty('--py', Math.min(y * 0.15, 120).toFixed(1) + 'px');
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  }
 
   toTop.addEventListener('click', function () { goTo('inicio'); });
 
+  /* Enlaces internos con desplazamiento suave */
   function goTo(id) {
     var t = document.getElementById(id);
     if (!t) return;
@@ -168,6 +179,7 @@
     goTo(id);
   });
 
+  /* Sección actual en el menú */
   if (hasIO) {
     var links = $$('.nav-links a[href^="#"]');
     var map = {};
@@ -180,7 +192,7 @@
         var l = map[en.target.id];
         if (l) l.setAttribute('aria-current', 'true');
       });
-    }, { rootMargin: '-42% 0px -52% 0px' });
+    }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(map).forEach(function (id) {
       var el = document.getElementById(id);
       if (el) spy.observe(el);
@@ -193,48 +205,46 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); rev.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -5% 0px' });
+    }, { rootMargin: '0px 0px -6% 0px' });
     $$('.reveal').forEach(function (el) { rev.observe(el); });
   }
 
-  /* ---------- Carrusel e índice de figuras ---------- */
+  /* ---------- Números del hero ---------- */
+  $$('[data-count]').forEach(function (el) {
+    var to = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce || isNaN(to)) { el.textContent = isNaN(to) ? el.textContent : to; return; }
+    var t0 = null, dur = 1400;
+    el.textContent = '0';
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+
+  /* ---------- Carrusel de figuras ---------- */
   var cTrack = $('#carTrack');
   var cDots = $('#carDots');
-  var figIndex = $('#figIndex');
   var cPlay = $('#cPlay');
   var car = $('.car');
   var ci = 0, timer = null, playing = !reduce, hovering = false, scrollT = null;
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   FIGS.forEach(function (f, i) {
-    var chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'fig-chip';
-    chip.setAttribute('role', 'tab');
-    chip.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-    chip.textContent = pad(i + 1) + ' · ' + f.name;
-    chip.addEventListener('click', function () { setPlaying(false); slideTo(i); });
-    figIndex.appendChild(chip);
-
-    var initials = f.name.slice(0, 2).toUpperCase();
     var s = document.createElement('article');
     s.className = 'slide';
     s.setAttribute('role', 'group');
     s.setAttribute('aria-roledescription', 'diapositiva');
     s.setAttribute('aria-label', (i + 1) + ' de ' + FIGS.length + ': ' + f.name);
     s.innerHTML =
-      '<div class="fig-photo" tabindex="0" data-initials="' + initials + '" style="--pos:' + f.pos + '">' +
-        '<img src="' + f.img + '" alt="' + f.alt + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
-        '<span class="fig-badge">Tono</span>' +
-      '</div>' +
+      '<div class="fig-photo" tabindex="0" style="--pos:' + f.pos + '"><img src="' + f.img + '" alt="' + f.alt + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async"></div>' +
       '<div><span class="cnt">' + pad(i + 1) + ' / ' + pad(FIGS.length) + ' · ' + f.era.toUpperCase() + '</span>' +
       '<h2>' + f.name + '</h2><p class="yrs">' + f.years + '</p><p class="role">' + f.role + '</p></div>' +
       '<div><ul>' + f.ideas.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      (f.sala ? '<a class="go" href="#' + f.sala + '">Ir a ' + f.salaLabel + ' →</a>' : '') + '</div>';
-    var img = $('img', s);
-    img.addEventListener('error', function () { handleImgError(img); });
+      (f.sala ? '<a class="go" href="#' + f.sala + '">Ver la ' + f.salaLabel + ' →</a>' : '') + '</div>';
     cTrack.appendChild(s);
-
     var d = document.createElement('button');
     d.type = 'button';
     d.setAttribute('aria-label', 'Ir a ' + f.name);
@@ -242,24 +252,9 @@
     cDots.appendChild(d);
   });
 
-  cTrack.addEventListener('click', function (e) {
-    var box = e.target.closest ? e.target.closest('.fig-photo') : null;
-    if (box) box.classList.toggle('color');
-  });
-  $$('.frame').forEach(function (fr) {
-    fr.addEventListener('click', function () { fr.classList.toggle('color'); });
-  });
-
   function markDots() {
     Array.prototype.forEach.call(cDots.children, function (d, k) {
       if (k === ci) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-    });
-    Array.prototype.forEach.call(figIndex.children, function (chip, k) {
-      chip.setAttribute('aria-selected', k === ci ? 'true' : 'false');
-      if (k === ci) {
-        var left = chip.offsetLeft - (figIndex.clientWidth - chip.offsetWidth) / 2;
-        try { figIndex.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' }); } catch (e) {}
-      }
     });
   }
   function slideTo(i) {
@@ -270,7 +265,7 @@
   }
   function syncTimer() {
     if (timer) { clearInterval(timer); timer = null; }
-    if (playing && !hovering) timer = setInterval(function () { slideTo(ci + 1); }, 7500);
+    if (playing && !hovering) timer = setInterval(function () { slideTo(ci + 1); }, 7000);
   }
   function setPlaying(p) {
     playing = p;
@@ -297,11 +292,12 @@
   car.addEventListener('focusin', function () { hovering = true; syncTimer(); });
   car.addEventListener('focusout', function () { hovering = false; syncTimer(); });
   window.addEventListener('resize', function () { cTrack.scrollLeft = ci * cTrack.clientWidth; });
+  /* El carrusel solo avanza solo mientras está a la vista */
   if (hasIO) {
     new IntersectionObserver(function (en) {
       hovering = !en[0].isIntersecting;
       syncTimer();
-    }, { threshold: 0.25 }).observe(car);
+    }, { threshold: 0.3 }).observe(car);
   }
   markDots();
   syncTimer();
@@ -320,11 +316,9 @@
     b.type = 'button';
     b.className = 'node' + (s.sala ? ' feat' : '');
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML =
-      '<span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[s.icon] + '</svg></span>' +
-      '<span class="date">' + s.date + '</span>' +
-      '<span class="nm">' + s.name + '</span>' +
-      (s.salaLabel ? '<span class="sala-pill">' + s.salaLabel + '</span>' : '');
+    b.innerHTML = '<span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[s.icon] + '</svg></span>' +
+      '<span class="date">' + s.date + '</span><span class="nm">' + s.name + '</span>' +
+      '';
     b.addEventListener('click', function () { select(i, false); });
     track.appendChild(b);
     nodes.push(b);
@@ -338,13 +332,12 @@
       n.setAttribute('aria-pressed', k === i ? 'true' : 'false');
       n.classList.toggle('done', k < i);
     });
-    var link = s.sala ? '<a class="go" href="#' + s.sala + '">Ir a ' + s.salaLabel + ' →</a>' : '';
-    panel.innerHTML =
-      '<div><p class="period">' + s.date + '</p><h3>' + s.name + '</h3><p>' + s.text + '</p>' + link + '</div>' +
+    var link = s.sala ? '<a class="go" href="#' + s.sala + '">Entrar a la ' + s.salaLabel + ' →</a>' : '';
+    panel.innerHTML = '<div><p class="period">' + s.date + '</p><h3>' + s.name + '</h3><p>' + s.text + '</p>' + link + '</div>' +
       '<div class="key"><span class="lbl">Idea pedagógica clave</span><p>' + s.idea + '</p></div>';
     prev.disabled = i === 0;
     next.disabled = i === STAGES.length - 1;
-    tlCount.textContent = pad(i + 1) + ' / ' + pad(STAGES.length);
+    tlCount.textContent = (i + 1) + ' / ' + STAGES.length;
     var n = nodes[i];
     var left = n.offsetLeft - (track.clientWidth - n.offsetWidth) / 2;
     try { track.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { track.scrollLeft = Math.max(0, left); }
@@ -415,31 +408,25 @@
       return '<i class="' + c + '"></i>';
     }).join('') + '</div>';
   }
-  function renderQ(focusHeading) {
+  function renderQ() {
     if (qi >= QUIZ.length) { renderEnd(); return; }
     var d = QUIZ[qi];
     box.innerHTML =
       '<div class="q-top"><span class="q-count">Pregunta ' + (qi + 1) + ' de ' + QUIZ.length + '</span>' + dots() + '</div>' +
-      '<h3 class="q-text" id="qq" tabindex="-1">' + d.q + '</h3>' +
+      '<h3 class="q-text" id="qq">' + d.q + '</h3>' +
       '<div class="q-opts" role="group" aria-labelledby="qq">' +
       d.o.map(function (t, k) { return '<button type="button" class="opt" data-k="' + k + '">' + t + '</button>'; }).join('') +
       '</div><p class="q-fb" aria-live="polite"></p><div class="q-actions"></div>';
-    if (focusHeading) {
-      var h = $('#qq', box);
-      if (h) h.focus({ preventScroll: true });
-    }
   }
   function renderEnd() {
-    var msg = score === QUIZ.length ? 'Recorrido completo: dominas cada sala y fundamento del museo.'
-      : score >= 3 ? 'Buen recorrido. Puedes volver a las salas para repasar los puntos que fallaron.'
-      : 'Vale la pena recorrer de nuevo las salas y volver a intentarlo.';
+    var msg = score === QUIZ.length ? 'Recorrido completo: dominas la historia que viste en el museo.'
+      : score >= 3 ? 'Buen recorrido. Vuelve a las salas para afianzar lo que falló.'
+      : 'Vale la pena volver a recorrer las salas y probar otra vez.';
     box.innerHTML =
-      '<div class="q-top"><span class="q-count">Resultado final</span>' + dots() + '</div>' +
+      '<div class="q-top"><span class="q-count">Resultado</span>' + dots() + '</div>' +
       '<p class="q-score">' + score + '<span> / ' + QUIZ.length + '</span></p>' +
       '<p>' + msg + '</p>' +
       '<div class="q-actions"><button type="button" class="btn btn-primary q-retry">Intentar de nuevo</button></div>';
-    var retry = $('.q-retry', box);
-    if (retry) retry.focus({ preventScroll: true });
   }
   box.addEventListener('click', function (e) {
     var opt = e.target.closest ? e.target.closest('.opt') : null;
@@ -463,8 +450,8 @@
       $('.q-dots', box).outerHTML = dots();
       return;
     }
-    if (e.target.closest && e.target.closest('.q-next')) { qi++; renderQ(true); return; }
-    if (e.target.closest && e.target.closest('.q-retry')) { qi = 0; score = 0; results = []; renderQ(true); }
+    if (e.target.closest && e.target.closest('.q-next')) { qi++; renderQ(); return; }
+    if (e.target.closest && e.target.closest('.q-retry')) { qi = 0; score = 0; results = []; renderQ(); }
   });
-  renderQ(false);
+  renderQ();
 })();
